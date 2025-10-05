@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - ExoHunter AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span>ExoHunter AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="demo.html">Demo</a></li>
+                <li><a href="upload.html">Upload</a></li>
+                <li><a href="api.html">API</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- About Content -->
+    <div class="container py-4" style="max-width: 900px;">
+        <h1 class="mb-4">About ExoHunter AI</h1>
+
+        <!-- Mission Statement -->
+        <div class="card mb-4">
+            <p style="font-size: 1.125rem; line-height: 1.8;">
+                NASA missions have discovered thousands of exoplanets, but manual vetting is slow and resource-intensive. 
+                Our AI automates detection with ExoMiner-level accuracy, democratizing access to space discovery for 
+                students, researchers, and enthusiasts worldwide.
+            </p>
+        </div>
+
+        <!-- Impact Metrics -->
+        <div class="workflow-grid mb-4">
+            <div class="card text-center">
+                <div style="font-size: 3rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">&lt;20s</div>
+                <p class="text-gray">Analyze 4-year light curve</p>
+            </div>
+            <div class="card text-center">
+                <div style="font-size: 3rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">97%+</div>
+                <p class="text-gray">Precision on test set</p>
+            </div>
+            <div class="card text-center">
+                <div style="font-size: 3rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Open</div>
+                <p class="text-gray">API for everyone</p>
+            </div>
+        </div>
+
+        <!-- Use Cases -->
+        <div class="card mb-4">
+            <h2 class="mb-4">Use Cases</h2>
+            
+            <details style="margin-bottom: 1rem;">
+                <summary style="cursor: pointer; font-weight: 600; padding: 0.75rem; background-color: var(--background); border-radius: 0.5rem;">
+                    🔬 Researchers
+                </summary>
+                <p class="text-gray" style="padding: 1rem; line-height: 1.6;">
+                    Triage thousands of TESS candidates for follow-up spectroscopy. Our high-precision mode 
+                    filters out false positives, allowing astronomers to focus telescope time on the most promising targets.
+                </p>
+            </details>
+
+            <details style="margin-bottom: 1rem;">
+                <summary style="cursor: pointer; font-weight: 600; padding: 0.75rem; background-color: var(--background); border-radius: 0.5rem;">
+                    🎓 Educators
+                </summary>
+                <p class="text-gray" style="padding: 1rem; line-height: 1.6;">
+                    Classroom activity where students upload synthetic light curves and compare model predictions 
+                    vs manual classification. Perfect for teaching data science, astronomy, and AI concepts.
+                </p>
+            </details>
+
+            <details>
+                <summary style="cursor: pointer; font-weight: 600; padding: 0.75rem; background-color: var(--background); border-radius: 0.5rem;">
+                    🌍 Citizen Scientists
+                </summary>
+                <p class="text-gray" style="padding: 1rem; line-height: 1.6;">
+                    Community validation interface to flag disagreements and improve the model through active learning. 
+                    Contribute to real exoplanet discovery from your home!
+                </p>
+            </details>
+        </div>
+
+        <!-- Team -->
+        <div class="card mb-4">
+            <h2 class="mb-4">Our Team</h2>
+            <p class="text-gray">
+                Built with ❤️ by a team of students passionate about space exploration and artificial intelligence 
+                for the NASA Space Apps Challenge 2025.
+            </p>
+        </div>
+
+        <!-- Acknowledgments -->
+        <div class="card">
+            <h2 class="mb-2">Acknowledgments</h2>
+            <p class="text-gray mb-2">This project would not be possible without:</p>
+            <ul class="text-gray" style="margin-left: 1.5rem; line-height: 1.8;">
+                <li>NASA Space Apps Challenge 2025</li>
+                <li>Kepler & TESS mission teams</li>
+                <li>NASA Exoplanet Archive</li>
+                <li>ExoMiner paper authors (Hamed Valizadegan et al.)</li>
+                <li>Transit Least Squares (TLS) library by Michael Hippke</li>
+                <li>Lightkurve collaboration</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

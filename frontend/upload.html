@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check for Exoplanets - ExoHunter AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span>ExoHunter AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="demo.html">Demo</a></li>
+                <li><a href="upload.html" class="active">Check Planet</a></li>
+                <li><a href="api.html">API</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="upload-container">
+        <div id="input-section">
+            <h1 class="text-center mb-2">Is This an Exoplanet?</h1>
+            <p class="text-center text-gray mb-4" style="font-size: 1.125rem;">
+                Tell us what you observed, and our AI will help identify if it could be a planet orbiting another star!
+            </p>
+
+            <!-- Help Box -->
+            <div class="card mb-4" style="background-color: rgba(6, 182, 212, 0.1); border: 2px solid var(--accent);">
+                <h3 style="margin-bottom: 0.5rem;">What is an Exoplanet?</h3>
+                <p class="text-gray" style="line-height: 1.6;">
+                    An <strong>exoplanet</strong> is a planet that orbits a star outside our solar system. 
+                    When a planet passes in front of its star (called a "transit"), the star's brightness dips slightly. 
+                    By measuring these dips, we can detect planets light-years away! 
+                </p>
+            </div>
+
+            <!-- Input Form -->
+            <div class="card mb-4">
+                <h2 class="mb-4">Enter Your Observations</h2>
+                
+                <form id="observation-form">
+                    <!-- Transit Depth -->
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">
+                            🌑 Transit Depth (in parts per million)
+                            <span class="help-icon" title="How much the star's brightness dropped">ℹ️</span>
+                        </label>
+                        <p class="text-gray" style="font-size: 0.875rem; margin-bottom: 0.5rem;">
+                            <em>This is how much darker the star got when the object passed in front. Larger planets cause bigger dips.</em>
+                        </p>
+                        <input 
+                            type="number" 
+                            id="transit-depth" 
+                            placeholder="e.g., 1500" 
+                            min="0" 
+                            step="10"
+                            required
+                            style="width: 100%; padding: 0.75rem; border: 2px solid #4B5563; border-radius: 0.5rem; background-color: var(--background); color: var(--text); font-size: 1rem;"
+                        >
+                        <small class="text-gray">Typical range: 100-5000 ppm. Jupiter-sized planet ≈ 10,000 ppm, Earth-sized ≈ 100 ppm</small>
+                    </div>
+
+                    <!-- Transit Duration -->
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">
+                            ⏱️ Transit Duration (in hours)
+                            <span class="help-icon" title="How long the dip lasted">ℹ️</span>
+                        </label>
+                        <p class="text-gray" style="font-size: 0.875rem; margin-bottom: 0.5rem;">
+                            <em>How many hours did the star stay dimmed? Usually 2-8 hours for planets.</em>
+                        </p>
+                        <input 
+                            type="number" 
+                            id="transit-duration" 
+                            placeholder="e.g., 3.5" 
+                            min="0.1" 
+                            step="0.1"
+                            required
+                            style="width: 100%; padding: 0.75rem; border: 2px solid #4B5563; border-radius: 0.5rem; background-color: var(--background); color: var(--text); font-size: 1rem;"
+                        >
+                        <small class="text-gray">Typical range: 1-10 hours</small>
+                    </div>
+
+                    <!-- Orbital Period -->
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">
+                            🔄 Orbital Period (in days)
+                            <span class="help-icon" title="Time between transits">ℹ️</span>
+                        </label>
+                        <p class="text-gray" style="font-size: 0.875rem; margin-bottom: 0.5rem;">
+                            <em>How many days pass between each brightness dip? This is how long it takes the object to orbit the star once.</em>
+                        </p>
+                        <input 
+                            type="number" 
+                            id="orbital-period" 
+                            placeholder="e.g., 5.5" 
+                            min="0.1" 
+                            step="0.1"
+                            required
+                            style="width: 100%; padding: 0.75rem; border: 2px solid #4B5563; border-radius: 0.5rem; background-color: var(--background); color: var(--text); font-size: 1rem;"
+                        >
+                        <small class="text-gray">Typical range: 0.5-50 days. Earth takes 365 days to orbit the Sun!</small>
+                    </div>
+
+                    <!-- Star Temperature -->
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">
+                            🌡️ Star Temperature (in Kelvin)
+                            <span class="help-icon" title="How hot is the star">ℹ️</span>
+                        </label>
+                        <p class="text-gray" style="font-size: 0.875rem; margin-bottom: 0.5rem;">
+                            <em>How hot is the star? Our Sun is about 5,500 K. Hotter stars glow blue, cooler ones glow red.</em>
+                        </p>
+                        <input 
+                            type="number" 
+                            id="star-temp" 
+                            placeholder="e.g., 5500" 
+                            min="2000" 
+                            max="10000" 
+                            step="100"
+                            required
+                            style="width: 100%; padding: 0.75rem; border: 2px solid #4B5563; border-radius: 0.5rem; background-color: var(--background); color: var(--text); font-size: 1rem;"
+                        >
+                        <small class="text-gray">Typical range: 3,000-7,000 K. Sun = 5,778 K</small>
+                    </div>
+
+                    <!-- Star Radius -->
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">
+                            ⭐ Star Radius (compared to our Sun)
+                            <span class="help-icon" title="Star size relative to Sun">ℹ️</span>
+                        </label>
+                        <p class="text-gray" style="font-size: 0.875rem; margin-bottom: 0.5rem;">
+                            <em>How big is the star compared to our Sun? 1.0 = same size as Sun, 2.0 = twice as big.</em>
+                        </p>
+                        <input 
+                            type="number" 
+                            id="star-radius" 
+                            placeholder="e.g., 1.0" 
+                            min="0.1" 
+                            max="5" 
+                            step="0.1"
+                            required
+                            style="width: 100%; padding: 0.75rem; border: 2px solid #4B5563; border-radius: 0.5rem; background-color: var(--background); color: var(--text); font-size: 1rem;"
+                        >
+                        <small class="text-gray">Typical range: 0.5-2.0 solar radii</small>
+                    </div>
+
+                    <!-- Star Brightness -->
+                    <div style="margin-bottom: 2rem;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">
+                            💫 Star Brightness (magnitude)
+                            <span class="help-icon" title="How bright the star appears">ℹ️</span>
+                        </label>
+                        <p class="text-gray" style="font-size: 0.875rem; margin-bottom: 0.5rem;">
+                            <em>How bright does the star look from Earth? Lower numbers = brighter. Naked eye limit ≈ 6.0</em>
+                        </p>
+                        <input 
+                            type="number" 
+                            id="star-magnitude" 
+                            placeholder="e.g., 12.5" 
+                            min="0" 
+                            max="20" 
+                            step="0.1"
+                            required
+                            style="width: 100%; padding: 0.75rem; border: 2px solid #4B5563; border-radius: 0.5rem; background-color: var(--background); color: var(--text); font-size: 1rem;"
+                        >
+                        <small class="text-gray">Typical range: 8-16 for telescopic observations</small>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.125rem; padding: 1rem;">
+                        🔍 Analyze with AI
+                    </button>
+                </form>
+            </div>
+
+            <!-- Alternative: Upload File -->
+            <div class="card" style="text-align: center;">
+                <p class="text-gray mb-2">Have raw light curve data instead?</p>
+                <button class="btn btn-secondary" onclick="showFileUpload()">
+                    📁 Upload CSV File
+                </button>
+            </div>
+        </div>
+
+        <!-- Processing Section -->
+        <div id="processing-section" style="display: none;">
+            <div class="card text-center" style="padding: 3rem;">
+                <div class="spinner" style="margin: 0 auto 1.5rem;"></div>
+                <h2 style="margin-bottom: 1rem;"> AI is analyzing your data...</h2>
+                <p class="text-gray" style="font-size: 1.125rem;">This usually takes 5-10 seconds</p>
+                
+                <div style="max-width: 500px; margin: 2rem auto;">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <p id="progress-text" class="text-gray" style="margin-top: 0.5rem;">Starting analysis...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results-section" style="display: none;"></div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/upload-simple.js"></script>
+</body>
+</html>

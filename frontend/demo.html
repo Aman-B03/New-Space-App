@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Real Exoplanets - ExoHunter AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span>ExoHunter AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="demo.html" class="active">Explore</a></li>
+                <li><a href="upload.html">Check Planet</a></li>
+                <li><a href="api.html">API</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Hero Explanation -->
+        <div class="card" style="margin: 2rem 0; background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(30, 58, 138, 0.1)); border: 2px solid var(--accent);">
+            <h1 style="margin-bottom: 1rem;">🔭 Explore Real Exoplanet Discoveries</h1>
+            <p style="font-size: 1.125rem; line-height: 1.8; color: var(--gray);">
+                Below are <strong>real exoplanets</strong> discovered by NASA's Kepler and TESS space telescopes! 
+                Click on any planet to see how scientists detected it by watching a star's brightness over time. 
+                When a planet passes in front of its star, the star appears slightly dimmer—this is called a <strong>"transit"</strong>.
+            </p>
+        </div>
+
+        <div class="demo-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="card">
+                    <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem;">🪐 Choose a Planet</h2>
+                    <p class="text-gray" style="font-size: 0.875rem; margin-bottom: 1rem;">Click any planet to see how it was discovered!</p>
+                    <div id="sidebar-samples"></div>
+                </div>
+
+                <!-- Quick Legend -->
+                <div class="card" style="margin-top: 1rem; background-color: rgba(6, 182, 212, 0.05);">
+                    <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">🏷️ Quick Guide</h3>
+                    <div style="font-size: 0.875rem; line-height: 1.6;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <div style="width: 12px; height: 12px; background-color: var(--success); border-radius: 50%;"></div>
+                            <span class="text-gray"><strong>Green</strong> = Confirmed Planet</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <div style="width: 12px; height: 12px; background-color: var(--warning); border-radius: 50%;"></div>
+                            <span class="text-gray"><strong>Yellow</strong> = Possible Planet</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 12px; height: 12px; background-color: var(--error); border-radius: 50%;"></div>
+                            <span class="text-gray"><strong>Red</strong> = Not a Planet</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Panel -->
+            <main>
+                <div id="target-header"></div>
+
+                <!-- Explanation Cards for Each Section -->
+                <div class="card" style="margin-top: 1.5rem;">
+                    <!-- Section Navigation -->
+                    <div id="analysis-tabs">
+                        <div class="tabs">
+                            <button class="tab active" data-tab="tab-story">📖 The Story</button>
+                            <button class="tab" data-tab="tab-graphs">📊 The Evidence</button>
+                            <button class="tab" data-tab="tab-numbers">🔢 The Numbers</button>
+                        </div>
+
+                        <!-- Tab 1: The Story -->
+                        <div id="tab-story" class="tab-content active">
+                            <div id="story-content"></div>
+                        </div>
+
+                        <!-- Tab 2: The Graphs (with explanations) -->
+                        <div id="tab-graphs" class="tab-content">
+                            <!-- Light Curve Explanation -->
+                            <div class="card mb-4" style="background-color: rgba(6, 182, 212, 0.05); border-left: 4px solid var(--accent);">
+                                <h3 style="margin-bottom: 0.75rem;">📉 What You're Looking At: Star Brightness Over Time</h3>
+                                <p class="text-gray" style="line-height: 1.6;">
+                                    This graph shows how bright the star was over many days. The horizontal line shows <strong>normal brightness</strong>. 
+                                    The small dips show when something (the planet!) passed in front of the star and blocked some light. 
+                                    These repeating dips are the "fingerprint" of an orbiting planet!
+                                </p>
+                            </div>
+                            <div class="plot-container" id="plot-lightcurve" style="margin-bottom: 2rem;"></div>
+
+                            <!-- Phase Folded Explanation -->
+                            <div class="card mb-4" style="background-color: rgba(6, 182, 212, 0.05); border-left: 4px solid var(--accent);">
+                                <h3 style="margin-bottom: 0.75rem;">🔄 Zooming In: The Transit Close-Up</h3>
+                                <p class="text-gray" style="line-height: 1.6;">
+                                    Scientists "stack" all the transits on top of each other to see the pattern more clearly. 
+                                    This graph shows the <strong>average shape</strong> of the brightness dip. The deeper the dip, the bigger the planet! 
+                                    The U-shape tells us this is really a round planet passing by, not something else.
+                                </p>
+                            </div>
+                            <div class="plot-container" id="plot-phasefolded" style="margin-bottom: 2rem;"></div>
+
+                            <!-- Periodogram Explanation -->
+                            <div class="card mb-4" style="background-color: rgba(6, 182, 212, 0.05); border-left: 4px solid var(--accent);">
+                                <h3 style="margin-bottom: 0.75rem;">📈 Finding the Pattern: How Often Does It Orbit?</h3>
+                                <p class="text-gray" style="line-height: 1.6;">
+                                    This graph helps find repeating patterns in the data. The tall spike shows the planet's <strong>orbital period</strong>—how 
+                                    many days it takes to go around the star once. Think of it like a heartbeat detector, but for planet orbits!
+                                </p>
+                            </div>
+                            <div class="plot-container" id="plot-periodogram"></div>
+                        </div>
+
+                        <!-- Tab 3: The Numbers -->
+                        <div id="tab-numbers" class="tab-content">
+                            <div id="numbers-content"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="main-content" style="display: none;"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Interactive Help Tooltip -->
+    <div id="help-tooltip" style="display: none; position: fixed; bottom: 2rem; right: 2rem; max-width: 350px; background-color: var(--card); border: 2px solid var(--accent); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 8px 24px rgba(0,0,0,0.3); z-index: 1000;">
+        <button onclick="closeHelp()" style="position: absolute; top: 0.5rem; right: 0.5rem; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer;">&times;</button>
+        <h3 style="margin-bottom: 0.75rem;">💡 Quick Tip</h3>
+        <p id="help-text" class="text-gray" style="line-height: 1.6;"></p>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/demo-simple.js"></script>
+</body>
+</html>

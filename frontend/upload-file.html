@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Light Curve Data - ExoHunter AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span>ExoHunter AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="demo.html">Explore</a></li>
+                <li><a href="upload.html" class="active">Check Planet</a></li>
+                <li><a href="api.html">API</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="upload-container">
+        <!-- Back Button -->
+        <div style="margin-bottom: 1rem;">
+            <button class="btn btn-secondary" onclick="window.location.href='upload.html'" style="padding: 0.5rem 1rem;">
+                ← Back to Simple Input
+            </button>
+        </div>
+
+        <div id="upload-section">
+            <h1 class="text-center mb-2">Upload Light Curve Data</h1>
+            <p class="text-center text-gray mb-4" style="font-size: 1.125rem;">
+                Have raw telescope data? Upload your light curve file and our AI will analyze it for exoplanet transits!
+            </p>
+
+            <!-- Help Box -->
+            <div class="card mb-4" style="background-color: rgba(6, 182, 212, 0.1); border: 2px solid var(--accent);">
+                <h3 style="margin-bottom: 0.75rem;">💡 What is a Light Curve?</h3>
+                <p class="text-gray" style="line-height: 1.6; margin-bottom: 1rem;">
+                    A <strong>light curve</strong> is a graph showing how a star's brightness changes over time. 
+                    It's like a medical chart for stars! When a planet passes in front of its star, we see a small 
+                    dip in brightness—and our AI is trained to spot these patterns.
+                </p>
+                <details style="margin-top: 1rem;">
+                    <summary style="cursor: pointer; color: var(--accent); font-weight: 600;">
+                        📋 What file formats do we accept?
+                    </summary>
+                    <div style="margin-top: 1rem; padding-left: 1rem; border-left: 3px solid var(--accent);">
+                        <p style="margin-bottom: 0.5rem;"><strong>CSV Format:</strong></p>
+                        <ul style="margin-left: 1.5rem; line-height: 1.6; color: var(--gray);">
+                            <li>Must have columns: <code style="background-color: var(--background); padding: 0.125rem 0.25rem; border-radius: 0.25rem;">time</code> and <code style="background-color: var(--background); padding: 0.125rem 0.25rem; border-radius: 0.25rem;">flux</code></li>
+                            <li>Optional: <code style="background-color: var(--background); padding: 0.125rem 0.25rem; border-radius: 0.25rem;">flux_err</code> (uncertainty)</li>
+                            <li>Time in days (BJD format)</li>
+                            <li>Flux should be normalized (around 1.0)</li>
+                        </ul>
+                        <p style="margin-top: 1rem; margin-bottom: 0.5rem;"><strong>FITS Format:</strong> (Coming soon!)</p>
+                        <p class="text-gray">Standard Kepler/TESS FITS light curve files</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Example Data Download -->
+            <div class="card mb-4" style="background-color: rgba(139, 92, 246, 0.05);">
+                <h3 style="margin-bottom: 0.75rem;">📥 Try with Sample Data</h3>
+                <p class="text-gray" style="margin-bottom: 1rem;">
+                    Don't have your own data? Download our sample light curve to test the system!
+                </p>
+                <button class="btn btn-secondary" onclick="downloadSampleData()">
+                    ⬇️ Download Sample CSV
+                </button>
+            </div>
+
+            <!-- Dropzone -->
+            <div class="card mb-4">
+                <div id="dropzone" class="dropzone">
+                    <svg class="dropzone-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                    </svg>
+                    <p style="font-size: 1.125rem; margin-bottom: 0.5rem;">Drop your CSV file here, or click to browse</p>
+                    <p class="text-gray" style="font-size: 0.875rem;">Maximum file size: 50 MB</p>
+                </div>
+                <input type="file" id="file-input" accept=".csv" style="display: none;">
+
+                <div id="error-message" style="display: none;"></div>
+
+                <!-- File Info Display -->
+                <div id="file-info" style="display: none; margin-top: 1rem; padding: 1rem; background-color: var(--background); border-radius: 0.5rem; border: 2px solid var(--success);">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 0.25rem;" id="file-name"></div>
+                            <div class="text-gray" style="font-size: 0.875rem;" id="file-size"></div>
+                            <div class="text-gray" style="font-size: 0.875rem; margin-top: 0.25rem;" id="file-preview"></div>
+                        </div>
+                        <button class="btn btn-secondary" onclick="clearFile()" style="padding: 0.5rem 1rem;">
+                            🗑️ Remove
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Options -->
+            <div class="card mb-4">
+                <details>
+                    <summary style="cursor: pointer; font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem;">
+                        ⚙️ Advanced Processing Options
+                    </summary>
+                    <p class="text-gray" style="font-size: 0.875rem; margin-bottom: 1rem;">
+                        These settings control how we clean and analyze your data. The defaults work well for most cases!
+                    </p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+                        <div>
+                            <label style="display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem;">
+                                Detrending Method
+                                <span style="color: var(--gray); font-weight: 400; margin-left: 0.25rem;" title="Removes long-term trends in brightness">ℹ️</span>
+                            </label>
+                            <select id="opt-detrending" style="width: 100%; background-color: var(--background); border: 1px solid #4B5563; border-radius: 0.5rem; padding: 0.5rem; color: var(--text);">
+                                <option value="auto">Auto (Recommended)</option>
+                                <option value="gp">Gaussian Process</option>
+                                <option value="median">Median Filter</option>
+                                <option value="none">None</option>
+                            </select>
+                            <small class="text-gray">Removes slow brightness changes from star variability</small>
+                        </div>
+
+                        <div>
+                            <label style="display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem;">
+                                Detection Threshold (SDE)
+                                <span style="color: var(--gray); font-weight: 400; margin-left: 0.25rem;" title="Sensitivity for finding transits">ℹ️</span>
+                            </label>
+                            <input type="number" id="opt-threshold" value="7.0" step="0.5" min="5" max="15" style="width: 100%; background-color: var(--background); border: 1px solid #4B5563; border-radius: 0.5rem; padding: 0.5rem; color: var(--text);">
+                            <small class="text-gray">Lower = more sensitive (more false positives)</small>
+                        </div>
+
+                        <div>
+                            <label style="display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem;">
+                                Min Period (days)
+                                <span style="color: var(--gray); font-weight: 400; margin-left: 0.25rem;" title="Shortest orbit to search for">ℹ️</span>
+                            </label>
+                            <input type="number" id="opt-minperiod" value="0.5" step="0.1" min="0.1" style="width: 100%; background-color: var(--background); border: 1px solid #4B5563; border-radius: 0.5rem; padding: 0.5rem; color: var(--text);">
+                            <small class="text-gray">Shortest orbital period to look for</small>
+                        </div>
+
+                        <div>
+                            <label style="display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem;">
+                                Max Period (days)
+                                <span style="color: var(--gray); font-weight: 400; margin-left: 0.25rem;" title="Longest orbit to search for">ℹ️</span>
+                            </label>
+                            <input type="number" id="opt-maxperiod" value="50" step="5" min="1" style="width: 100%; background-color: var(--background); border: 1px solid #4B5563; border-radius: 0.5rem; padding: 0.5rem; color: var(--text);">
+                            <small class="text-gray">Longest orbital period to look for</small>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Analyze Button -->
+            <button id="analyze-btn" class="btn btn-primary" style="width: 100%; font-size: 1.125rem; padding: 1rem;" onclick="startAnalysis()" disabled>
+                🔍 Analyze Light Curve
+            </button>
+        </div>
+
+        <!-- Processing Section -->
+        <div id="processing-section" style="display: none;">
+            <div class="card text-center" style="padding: 3rem;">
+                <div class="spinner" style="margin: 0 auto 1.5rem;"></div>
+                <h2 style="margin-bottom: 1rem;">🤖 Processing your light curve...</h2>
+                <p class="text-gray" style="font-size: 1.125rem; margin-bottom: 2rem;">This may take 10-30 seconds depending on data size</p>
+                
+                <!-- Progress Bar -->
+                <div style="max-width: 500px; margin: 0 auto 1.5rem;">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <p id="progress-text" class="text-gray" style="margin-top: 0.5rem;">Starting...</p>
+                </div>
+
+                <!-- Processing Steps -->
+                <div id="stages-list" style="max-width: 400px; margin: 0 auto; text-align: left;">
+                    <div class="stage-item" style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                        <div class="stage-icon" style="width: 1.25rem; height: 1.25rem; border: 2px solid #4B5563; border-radius: 50%;"></div>
+                        <span class="stage-text" style="color: var(--gray);">📤 Uploading file</span>
+                    </div>
+                    <div class="stage-item" style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                        <div class="stage-icon" style="width: 1.25rem; height: 1.25rem; border: 2px solid #4B5563; border-radius: 50%;"></div>
+                        <span class="stage-text" style="color: var(--gray);">🧹 Cleaning data</span>
+                    </div>
+                    <div class="stage-item" style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                        <div class="stage-icon" style="width: 1.25rem; height: 1.25rem; border: 2px solid #4B5563; border-radius: 50%;"></div>
+                        <span class="stage-text" style="color: var(--gray);">🔍 Searching for transits</span>
+                    </div>
+                    <div class="stage-item" style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                        <div class="stage-icon" style="width: 1.25rem; height: 1.25rem; border: 2px solid #4B5563; border-radius: 50%;"></div>
+                        <span class="stage-text" style="color: var(--gray);">📊 Extracting features</span>
+                    </div>
+                    <div class="stage-item" style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                        <div class="stage-icon" style="width: 1.25rem; height: 1.25rem; border: 2px solid #4B5563; border-radius: 50%;"></div>
+                        <span class="stage-text" style="color: var(--gray);">🤖 Running AI classification</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results-section" style="display: none;"></div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/upload-file.js"></script>
+</body>
+</html>

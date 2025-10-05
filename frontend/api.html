@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API - ExoHunter AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span>ExoHunter AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="demo.html">Demo</a></li>
+                <li><a href="upload.html">Upload</a></li>
+                <li><a href="api.html" class="active">API</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- API Documentation -->
+    <div class="container py-4" style="max-width: 900px;">
+        <h1 class="mb-2">API Documentation</h1>
+        <p class="text-gray mb-4">Integrate exoplanet detection into your workflow</p>
+
+        <!-- Quick Start -->
+        <div class="card mb-4">
+            <h2 class="mb-2">Quick Start</h2>
+            <p class="text-gray mb-2">Get started with our API in minutes</p>
+            <pre style="background-color: var(--background); padding: 1.5rem; border-radius: 0.5rem; overflow-x: auto; font-size: 0.875rem; line-height: 1.6;"><code>import requests
+
+response = requests.post('http://localhost:5000/api/detect',
+                         files={'lightcurve': open('koi123.csv', 'rb')})
+result = response.json()
+
+print(f"Classification: {result['classification']}")
+print(f"Confidence: {result['confidence']}")</code></pre>
+        </div>
+
+        <!-- Endpoints -->
+        <div class="card mb-4">
+            <h2 class="mb-4">Endpoints</h2>
+
+            <div style="border-left: 4px solid var(--accent); padding-left: 1rem; margin-bottom: 2rem;">
+                <h3 style="font-family: monospace; color: var(--accent);">POST /api/upload</h3>
+                <p class="text-gray mb-2">Upload light curve and get classification</p>
+                <p style="font-size: 0.875rem;"><strong>Parameters:</strong></p>
+                <ul class="text-gray" style="font-size: 0.875rem; margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li><code>file</code> - Light curve file (CSV or FITS)</li>
+                    <li><code>options</code> - Processing options (JSON)</li>
+                </ul>
+            </div>
+
+            <div style="border-left: 4px solid var(--accent); padding-left: 1rem; margin-bottom: 2rem;">
+                <h3 style="font-family: monospace; color: var(--accent);">GET /api/samples</h3>
+                <p class="text-gray">Retrieve list of sample targets</p>
+            </div>
+
+            <div style="border-left: 4px solid var(--accent); padding-left: 1rem; margin-bottom: 2rem;">
+                <h3 style="font-family: monospace; color: var(--accent);">GET /api/analysis/{target_id}</h3>
+                <p class="text-gray">Get detailed analysis for specific target</p>
+            </div>
+
+            <div style="border-left: 4px solid var(--accent); padding-left: 1rem;">
+                <h3 style="font-family: monospace; color: var(--accent);">GET /api/model/info</h3>
+                <p class="text-gray">Get model metadata and performance metrics</p>
+            </div>
+        </div>
+
+        <!-- Model Card -->
+        <div class="card">
+            <h2 class="mb-4">Model Information</h2>
+            <table style="width: 100%; font-size: 0.875rem;">
+                <tbody>
+                    <tr style="border-bottom: 1px solid #374151;">
+                        <td style="padding: 0.75rem; font-weight: 600;">Architecture</td>
+                        <td style="padding: 0.75rem; color: var(--gray);">CNN + BiLSTM + Tabular Fusion</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #374151;">
+                        <td style="padding: 0.75rem; font-weight: 600;">Training Data</td>
+                        <td style="padding: 0.75rem; color: var(--gray);">Kepler DR25 KOI labels</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #374151;">
+                        <td style="padding: 0.75rem; font-weight: 600;">Accuracy</td>
+                        <td style="padding: 0.75rem; color: var(--gray);">92%</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #374151;">
+                        <td style="padding: 0.75rem; font-weight: 600;">Precision</td>
+                        <td style="padding: 0.75rem; color: var(--gray);">94%</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #374151;">
+                        <td style="padding: 0.75rem; font-weight: 600;">Recall</td>
+                        <td style="padding: 0.75rem; color: var(--gray);">89%</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.75rem; font-weight: 600;">Last Updated</td>
+                        <td style="padding: 0.75rem; color: var(--gray);">October 2025</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
